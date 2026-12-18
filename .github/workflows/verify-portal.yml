@@ -43,6 +43,6 @@ jobs:
           latest_tag="$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" --jq '.tag_name')"
           echo "Latest release: ${latest_tag}"
           gh api "repos/${GITHUB_REPOSITORY}/releases/latest" --jq '.assets[].name' | tee assets.txt
-          grep -q 'poler-edit-linux-x86_64' assets.txt
-          grep -q 'poler-edit-windows-x86_64' assets.txt
+          grep -qE '(POLER-v1\.0\.0-linux-x86_64|poler-edit-linux-x86_64)' assets.txt
+          grep -qE '(poler-suite_1\.0\.0_amd64\.deb|SHA256SUMS)' assets.txt
           echo "Release assets OK"

@@ -1,6 +1,6 @@
 # POLER Edit — Суверенний Текстовий Редактор & Trit-Silicon AI-IDE
 
-Офіційний репозиторій дистрибуції та документації комерційного програмного забезпечення **POLER Edit v0.4.1**.
+Офіційний репозиторій дистрибуції та документації комерційного програмного забезпечення **POLER Suite / POLER Edit v1.0.0** (`poler-edit` + `poler-edit-core` + `poler-engine`).
 
 **POLER Edit** — високопродуктивний текстовий редактор та AI-IDE нового покоління з Kate-подібним інтерфейсом (Qt6 Widgets) поверх автономного суверенного ядра **`poler-edit-core`** на Rust (Zero-Copy Piece-Table поверх `mmap`, науковий обчислювальний модуль та апаратний шар Trit-Silicon).
 
@@ -13,24 +13,29 @@
 - **Троїчний баланс дужок $\mathbb{T}=0$:** миттєва верифікація збалансованості дужок та автоматичний захисний відкат некоректних змін коду.
 - **Універсальний Outline & CSR Граф:** динамічний витяг функцій, структур, класів та заголовків H1..H6; граф викликів на базі CSR із витратою всього 0.2 Б/зв'язок.
 - **Search Engine v2:** фоновий SIMD-пошук as-you-type з каузальним розрахунком значущості $\varepsilon$ та резонансу $R(t)$.
+- **POLER-DB (`t5a`), плаваючі вікна нод та `FREEZE`/`HYDRATE`:** zero-copy `mmap`-індексація `.t5db`/`.assoc.t5a`, плаваючі закріплювані вікна нод поверх усього GUI (`Ctrl+Shift+D`), фовеальний фокус скролінгу, міграція шардів `Кеш ↔ Диск (.tar.poler)` та вбудований термінал `F4` із командами БД (`db cache`, `db find`, `db freeze`, `db hydrate`).
 - **100% приватність:** редактор працює повністю автономно й офлайн, без трекерів і передачі даних на зовнішні сервери.
 
 ---
 
-## 🚀 Завантаження та Встановлення (Готові Релізи v0.4.1)
+## 🚀 Завантаження та Встановлення (Реліз v1.0.0)
 
-Офіційні готові до роботи бінарні збірки публікуються у розділі [**Releases**](https://github.com/poler-engine-org/poler-edit-qt/releases/tag/v0.4.1):
+Офіційні готові до роботи бінарні збірки публікуються у розділі [**Releases**](https://github.com/poler-engine-org/poler-edit-qt/releases/tag/v1.0.0):
 
 ### 🐧 Linux (x86_64)
-- **Завантажити:** [`poler-edit-linux-x86_64.tar.gz`](https://github.com/poler-engine-org/poler-edit-qt/releases/download/v0.4.1/poler-edit-linux-x86_64.tar.gz)
-- **Запуск:**
+- **Debian / Ubuntu / Mint (`.deb` пакет, рекомендовано):** [`poler-suite_1.0.0_amd64.deb`](https://github.com/poler-engine-org/poler-edit-qt/releases/download/v1.0.0/poler-suite_1.0.0_amd64.deb)
   ```bash
-  tar -xzf poler-edit-linux-x86_64.tar.gz
-  cd poler-edit-linux-x86_64
-  ./poler-edit [файл_будь_якого_розміру]
+  sudo apt install ./poler-suite_1.0.0_amd64.deb
   ```
+- **Портативний архів (`.tar.zst`):** [`POLER-v1.0.0-linux-x86_64.tar.zst`](https://github.com/poler-engine-org/poler-edit-qt/releases/download/v1.0.0/POLER-v1.0.0-linux-x86_64.tar.zst)
+  ```bash
+  tar --zstd -xf POLER-v1.0.0-linux-x86_64.tar.zst
+  cd POLER-v1.0.0-linux-x86_64
+  ./bin/poler-edit [файл_будь_якого_розміру]
+  ```
+- **Перевірка цілісності:** [`SHA256SUMS`](https://github.com/poler-engine-org/poler-edit-qt/releases/download/v1.0.0/SHA256SUMS) · [Детальна інструкція користувача](docs/MANUAL.md)
 
-### 🪟 Windows (x86_64)
+### 🪟 Windows (x86_64, попередній реліз v0.4.1)
 - **Автоустановник (GUI Setup в 1 клік, рекомендовано):** [`POLER-Edit-Setup-x64.exe`](https://github.com/poler-engine-org/poler-edit-qt/releases/download/v0.4.1/POLER-Edit-Setup-x64.exe)
 - **Портативний архів (без встановлення):** [`poler-edit-windows-x86_64.zip`](https://github.com/poler-engine-org/poler-edit-qt/releases/download/v0.4.1/poler-edit-windows-x86_64.zip)
 - *Усі системні бібліотеки Qt6 та MSVC CRT (`vcruntime140*.dll`, `msvcp140*.dll`) вже вбудовані в пакет — редактор запускається одразу без чорного вікна консолі та без потреби окремо встановлювати `vc_redist.x64.exe`.*
